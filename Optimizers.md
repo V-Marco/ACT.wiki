@@ -5,7 +5,7 @@ ACT optimizers are divided into two classes, naive and non-naive.
 ![naive](https://github.com/V-Marco/ACT/assets/31698633/0fc9d1b8-76fc-4e41-95a7-d9dbcabb771a)
 
 At each epoch naive optimizers 
-1. Generate random conductance samples $g = [g_1, \ldots, g_{N_g}]^T$ within specified bounds. $g_i$ is conductance of channel $I$, e.g., $g = [g_{Na}, g_{K}]$.
+1. Generate a random conductance sample $g = [g_1, \ldots, g_{N_g}]^T$ within specified bounds. $g_i$ is conductance of channel $i$, e.g., $g = [g_{Na}, g_{K}]$.
 2. Pass $g$ to NEURON to generate a voltage trace for each current injection. The resulting traces are collected in the matrix $V$ of size (number of current injections $\times$ length of a voltage trace).
 3. Train a model to predict $g$ from $V$.
 
@@ -26,11 +26,11 @@ Default ACT optimizers:
 
 
 At each training epoch non-naive optimizers
-1. Generate random conductance samples $g = [g_1, \ldots, g_{N_g}]^T$ within specified bounds. $g_i$ is conductance of channel $I$, e.g., $g = [g_{Na}, g_{K}]$.
+1. Generate a random conductance sample $g = [g_1, \ldots, g_{N_g}]^T$ within specified bounds. $g_i$ is conductance of channel $i$, e.g., $g = [g_{Na}, g_{K}]$.
 2. Pass $g$ to NEURON to generate a voltage trace for each current injection. The resulting traces are collected in the matrix $V$ of size (number of current injections $\times$ length of a voltage trace).
 3. Train a model to predict $V_{tar}$, external voltage data of size (number of current injections $\times$ length of an external voltage trace) from $V$.
 
-Length of external and simulated voltage traces is not required to match; length readjustment is done by the model. 
+Lengths of external and simulated voltage traces are not required to match; length readjustment is done by the model. 
 
 Predictions are obtained by running random search for $K$ rounds. At each round
 1. A random conductance sample $g_i = [g_1, \ldots, g_{N_g}]^T$ within specified bounds is generated.
