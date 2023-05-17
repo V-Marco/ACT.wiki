@@ -1,5 +1,3 @@
-# Optimizers
-
 ACT optimizers are divided into two classes, naive and non-naive.
 
 ## Naive Optimizers
